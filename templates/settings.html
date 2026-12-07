@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="dashboard-header">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h1>Account settings</h1>
+    <p>Manage your profile and password.</p>
+    <a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</section>
+
+<section class="settings-grid">
+
+    <form method="POST" class="question-card">
+        <h2>Edit profile</h2>
+        {{ profile.hidden_tag() }}
+
+        <p>Username: {{ current_user.username }}</p>
+
+        {{ profile.display_name.label }}
+        {{ profile.display_name() }}
+
+        {% for error in profile.display_name.errors %}
+            <p class="message">{{ error }}</p>
+        {% endfor %}
+
+        {{ profile.submit(class_="button") }}
+    </form>
+
+    <form method="POST" class="question-card">
+        <h2>Change password</h2>
+        {{ password.hidden_tag() }}
+
+        {% for field in [
+            password.current_password,
+            password.new_password,
+            password.confirm_password
+        ] %}
+            {{ field.label }}
+            {{ field() }}
+
+            {% for error in field.errors %}
+                <p class="message">{{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+
+        {{ password.submit(class_="button") }}
+    </form>
+
+</section>
+
+{% endblock %}
