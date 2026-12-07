@@ -1,44 +1,94 @@
 # BeatCheck
 
-BeatCheck is a music trivia web application developed
-for the IS218 Individual Creative Project.
+BeatCheck is a music trivia web application that allows
+players to test their music knowledge, track their scores
+and manage their personal accounts.
 
-## Project Overview
+## Features
 
-BeatCheck allows users to test their music knowledge,
-compete against their personal high scores and track
-their performance through a private dashboard.
+- Ten music trivia questions
+- Four choices per question
+- Secure registration and login
+- Server-side scoring
+- Results and correct-answer review
+- Replay functionality
+- Personal dashboard
+- Highest score and average accuracy
+- Saved game history
+- Account settings
+- Password changes and session security
 
-## Planned Features
+## Technologies
 
-- User registration, login and logout
-- Multiple-choice music trivia
-- Automatic scoring and replay
-- Persistent game history
-- Personalized statistics dashboard
-- Display name and password management
+- Python
+- Flask
+- SQLite
+- SQLAlchemy
+- Flask-Login
+- Flask-WTF
+- HTML and CSS
+- Pytest
+- Playwright
+- Docker
 
-## Technology Stack
+## Run locally
 
-- Frontend: HTML, CSS and JavaScript
-- Backend: Python and Flask
-- Database: SQLite and SQLAlchemy
-- Authentication: Flask-Login
-- Testing: Pytest and Playwright
-- Containerization: Docker
+Clone the repository:
 
-## Visual Design
+    git clone https://github.com/rm996/is218-beatcheck.git
+    cd is218-beatcheck
 
-BeatCheck uses a Spotify-inspired interface with
-a dark background, green accents, rounded buttons
-and minimalist navigation.
+Create a virtual environment:
 
-## Project Documentation
+    python3 -m venv .venv
+    source .venv/bin/activate
 
-- SPEC.md: Project specification
-- docs/: Programming research website
-- tests/: Automated tests
+Install dependencies:
 
-## Development Status
+    python3 -m pip install -r requirements.txt
 
-Currently in development.
+Start the application:
+
+    python3 app.py
+
+Open http://127.0.0.1:5001/
+
+## Testing
+
+Install the browser:
+
+    python3 -m playwright install chromium
+
+Run the tests:
+
+    python3 -m pytest -q
+
+Latest verified result: 37 tests passed.
+
+See [CHECKS.md](CHECKS.md) for testing evidence.
+
+## Docker
+
+With Docker installed:
+
+    docker build -t beatcheck .
+    docker run --rm -p 5001:5001 -v beatcheck-data:/app/instance beatcheck
+
+Open http://localhost:5001/
+
+Docker configuration is provided but container startup
+has not yet been verified.
+
+## Project documentation
+
+- [Project specification](SPEC.md)
+- [Testing evidence](CHECKS.md)
+- [Project website](https://rm996.github.io/is218-beatcheck/)
+- [GitHub issues](https://github.com/rm996/is218-beatcheck/issues)
+- [Pull requests](https://github.com/rm996/is218-beatcheck/pulls)
+
+## Author
+
+Riya Menon
+
+IS218 — Creative Project
