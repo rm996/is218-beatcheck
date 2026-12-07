@@ -1,0 +1,277 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #121212;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 24px 6%;
+    border-bottom: 1px solid #333;
+}
+
+nav a {
+    margin-right: 18px;
+    text-decoration: none;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #1ed760;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 24px;
+}
+
+.hero {
+    padding: 60px 0;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+h2 {
+    font-size: 28px;
+}
+
+p {
+    color: #bcbcbc;
+}
+
+.eyebrow, span {
+    color: #1ed760;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+a {
+    color: #1ed760;
+}
+
+.button {
+    display: inline-block;
+    background: #1ed760;
+    color: #121212;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+section {
+    margin-bottom: 55px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+article {
+    padding: 25px;
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 16px;
+}
+
+.grid article h2 {
+    color: #1ed760;
+}
+
+.mockup {
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.green {
+    background: #123524;
+}
+
+.purple {
+    background: #35165c;
+}
+
+.purple h2 {
+    color: #d8b4fe !important;
+}
+
+.mock-button {
+    display: inline-block;
+    background: #1ed760;
+    color: #121212;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.purple .mock-button {
+    background: #c084fc;
+}
+
+.architecture {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.architecture article {
+    flex: 1;
+    text-align: center;
+}
+
+pre {
+    background: #1c1c1c;
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+    border-top: 1px solid #333;
+}
+
+@media (max-width: 700px) {
+    .grid, .two {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture {
+        flex-direction: column;
+    }
+
+    .architecture article {
+        width: 100%;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.game-container {
+    max-width: 800px;
+}
+
+.game-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #333;
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    background: #1ed760;
+    transition: width 0.3s;
+}
+
+.quiz-card {
+    padding: 30px;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin: 12px 0;
+    background: #282828;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: #1ed760;
+    background: #333;
+}
+
+.quiz-option.correct {
+    background: #174b2c;
+    border-color: #1ed760;
+}
+
+.quiz-option.incorrect {
+    background: #512323;
+    border-color: #ef4444;
+}
+
+.quiz-option:disabled {
+    cursor: default;
+}
+
+button.button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+.final-score {
+    text-align: center;
+    padding: 40px;
+}
+
+#score {
+    font-size: 80px;
+    color: #1ed760;
+    margin: 15px;
+}
+
+.review-card {
+    margin: 15px 0;
+}
+
+.correct-text {
+    color: #1ed760;
+}
+
+.incorrect-text {
+    color: #fca5a5;
+}
+
+.demo-note {
+    font-size: 14px;
+    color: #aaa;
+}

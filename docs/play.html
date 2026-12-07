@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Play BeatCheck</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="questions.js" defer></script>
+    <script src="play.js" defer></script>
+</head>
+<body>
+
+<nav>
+    <a class="logo" href="index.html">BeatCheck.</a>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="design.html">Design</a>
+        <a href="research.html">Research</a>
+    </div>
+</nav>
+
+<main class="game-container">
+    <p class="eyebrow">THE MUSIC CHALLENGE</p>
+    <h1>Play BeatCheck.</h1>
+    <p>Ten questions. Four choices. How well do you know music?</p>
+    <p>Online demo — no account required.</p>
+
+    <section id="game">
+        <div class="game-top">
+            <span id="progress"></span>
+            <span id="live-score"></span>
+        </div>
+
+        <div class="progress-track">
+            <div id="progress-bar"></div>
+        </div>
+
+        <article class="quiz-card">
+            <h2 id="question"></h2>
+            <div id="choices"></div>
+            <p id="feedback" aria-live="polite"></p>
+
+            <button id="next" class="button" hidden>
+                Next question
+            </button>
+        </article>
+    </section>
+
+    <section id="results" hidden>
+        <article class="final-score">
+            <p class="eyebrow">YOUR RESULTS</p>
+            <h2 id="score"></h2>
+            <p id="accuracy"></p>
+            <p id="best-score"></p>
+
+            <button id="replay" class="button">
+                Play again
+            </button>
+        </article>
+
+        <h2>Answer review</h2>
+        <div id="review"></div>
+    </section>
+
+    <p class="demo-note">
+        This browser demo uses JavaScript. The full Flask
+        application includes secure accounts, SQLite storage,
+        personal dashboards and account settings.
+    </p>
+</main>
+
+<footer>Riya Menon · IS218 · 2026</footer>
+
+</body>
+</html>
