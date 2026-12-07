@@ -1,16 +1,57 @@
 {% extends "base.html" %}
 {% block content %}
 
-<section class="hero">
+<section class="dashboard-header">
     <p class="eyebrow">YOUR MUSIC JOURNEY</p>
-
     <h1>Hey, {{ current_user.display_name }}.</h1>
-
-    <p>Ready to test your music knowledge?</p>
+    <p>Track your scores and test your music knowledge.</p>
 
     <a class="button" href="{{ url_for('game') }}">
         Play BeatCheck
     </a>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <p>Games played</p>
+        <h2>{{ total_games }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Highest score</p>
+        <h2>{{ highest_score }}/10</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Average accuracy</p>
+        <h2>{{ average_accuracy }}%</h2>
+    </div>
+</section>
+
+<section class="history">
+    <h2>Game history</h2>
+
+    {% if games %}
+        {% for game in games %}
+        <div class="history-row">
+            <div>
+                <strong>Music Trivia</strong>
+                <p>{{ game.played_at.strftime('%b %d, %Y') }}</p>
+            </div>
+
+            <strong>{{ game.score }}/{{ game.total }}</strong>
+
+            <a href="{{ url_for('results', result_id=game.id) }}">
+                View results
+            </a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="question-card">
+            <p>No games played yet.</p>
+            <p>Complete your first quiz to see your results here.</p>
+        </div>
+    {% endif %}
 </section>
 
 {% endblock %}

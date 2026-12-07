@@ -95,7 +95,29 @@ def create_app(config=None):
     @app.route("/dashboard")
     @login_required
     def dashboard():
-        return render_template("dashboard.html")
+        games = GameResult.query.filter_by(
+            user_id=current_user.id
+        ).order_by(
+            GameResult.played_at.desc(),
+            GameResult.id.desc()
+        ).all()
+
+        total_games = len(games)
+        highest_score = max(
+            (game.score for game in games), default=0
+        )
+        average_accuracy = round(
+            sum(game.score / game.total * 100 for game in games)
+            / total_games, 1
+        ) if total_games else 0
+
+        return render_template(
+            "dashboard.html",
+            games=games,
+            total_games=total_games,
+            highest_score=highest_score,
+            average_accuracy=average_accuracy
+        )
 
 
     @app.route("/game")
