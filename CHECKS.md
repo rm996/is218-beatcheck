@@ -65,3 +65,13 @@ is not installed on the development computer.
 The application uses a fixed set of ten questions.
 The results page displays correct answers but does not
 retain each individual answer selection.
+
+## December 7, 2026 — BC-011
+
+Command: python3 -m pytest -q
+
+Result: 37 passed in 15.18 seconds.
+
+Added randomized question loading, offline fallback and competitive Arcade gameplay.
+
+The existing Flask regression suite passed. Live API availability, Arcade-specific behavior and final deployment require separate verification.

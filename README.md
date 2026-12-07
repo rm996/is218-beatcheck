@@ -92,3 +92,22 @@ has not yet been verified.
 Riya Menon
 
 IS218 — Creative Project
+
+## Interactive Online Game
+cat >> README.md <<'EOF'
+
+## Interactive Online Games
+
+- Classic BeatCheck: 10 randomized music questions, unlimited time, accuracy scoring and personal best.
+- Arcade: 15-second countdown, three lives, speed bonuses, combo multipliers, levels and competitive ranks.
+- Both modes request music questions from Open Trivia Database and shuffle answer choices.
+- A 40-question offline bank provides a fallback when the API is unavailable.
+- Browser high scores use localStorage.
+
+Online questions are provided by Open Trivia Database under CC BY-SA 4.0.
+
+### Live Website
+
+https://rm996.github.io/is218-beatcheck/
+
+The published browser games are separate from the Flask application, which provides authentication, SQLite persistence and private dashboards.

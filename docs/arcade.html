@@ -5,60 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BeatCheck Arcade</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="quiz.css">
+<link rel="stylesheet" href="arcade.css">
 <script src="questions.js" defer></script>
-<script src="quiz.js" defer></script>
+<script src="question-loader.js" defer></script>
+<script src="arcade.js" defer></script>
 </head>
-<body class="arcade">
-
+<body class="arcade-mode">
 <nav>
-    <a class="logo" href="index.html">BeatCheck Arcade</a>
-    <div>
-        <a href="design.html">Compare designs</a>
-        <a href="play.html">Switch design</a>
-    </div>
+<a href="index.html">BEATCHECK / ARCADE</a>
+<div>
+<a href="play.html">Classic Mode</a>
+<a href="design.html">Designs</a>
+</div>
 </nav>
-
-<main class="quiz-main">
-    <p class="eyebrow">MUSIC TRIVIA CHALLENGE</p>
-    <h1>BeatCheck Arcade</h1>
-    <p>Ten questions. Four choices. One high score.</p>
-
-    <section id="game">
-        <div class="quiz-status">
-            <span id="progress"></span>
-            <span id="points"></span>
-        </div>
-
-        <div class="meter">
-            <div id="bar"></div>
-        </div>
-
-        <article>
-            <h2 id="question"></h2>
-            <div id="choices"></div>
-            <p id="feedback" aria-live="polite"></p>
-            <button id="next" class="action" hidden>Next</button>
-        </article>
-    </section>
-
-    <section id="results" hidden>
-        <article class="result-card">
-            <p>FINAL SCORE</p>
-            <h2 id="score"></h2>
-            <p id="accuracy"></p>
-            <p id="best"></p>
-            <button id="replay" class="action">Play again</button>
-        </article>
-        <h2>Answer review</h2>
-        <div id="review"></div>
-    </section>
-
-    <p>Interactive design demo. No account required.
-    The full Flask application supports private accounts
-    and database-backed game history.</p>
+<main class="arena">
+<section id="intro" class="intro">
+<p class="tag">PLAYER 01 — READY?</p>
+<h1>BEATCHECK<br>ARCADE</h1>
+<p>Think fast. Keep your streak. Beat your high score.</p>
+<div class="rules">
+<div><strong>15 SEC</strong><p>Per question</p></div>
+<div><strong>3 LIVES</strong><p>Survive the round</p></div>
+<div><strong>3X</strong><p>Maximum combo</p></div>
+</div>
+<button id="start" class="action">START GAME</button>
+<p id="loading" aria-live="polite"></p>
+</section>
+<section id="game" hidden>
+<p id="level" class="tag"></p>
+<div class="hud">
+<div>SCORE<strong id="points">0</strong></div>
+<div>TIME<strong id="timer">15</strong></div>
+<div>LIVES<strong id="lives">♥ ♥ ♥</strong></div>
+<div>COMBO<strong id="combo">1X</strong></div>
+</div>
+<div class="track"><div id="timer-bar"></div></div>
+<article class="question-panel">
+<p id="progress" class="tag"></p>
+<h2 id="question"></h2>
+<div id="choices"></div>
+<p id="feedback" aria-live="polite"></p>
+<button id="next" class="action" hidden>NEXT ROUND</button>
+</article>
+<p id="source"></p>
+</section>
+<section id="results" class="intro" hidden>
+<p class="tag">ROUND COMPLETE</p>
+<h1 id="result-title"></h1>
+<p>FINAL SCORE</p>
+<div id="final-score"></div>
+<h2 id="rank"></h2>
+<p id="summary"></p>
+<p id="best"></p>
+<button id="replay" class="action">PLAY AGAIN</button>
+<p><a href="play.html">Switch to Classic</a></p>
+</section>
 </main>
-
-<footer>Riya Menon · IS218 · 2026</footer>
+<footer>
+Riya Menon · IS218 · 2026
+<p>Online questions provided by
+<a href="https://opentdb.com/">Open Trivia Database</a>.
+<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+</p>
+</footer>
 </body>
 </html>
