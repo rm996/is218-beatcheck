@@ -1,3 +1,4 @@
+let roundQuestions = [];
 let current = 0;
 let score = 0;
 let answers = [];
@@ -7,15 +8,15 @@ const el = id => document.getElementById(id);
 
 function showQuestion() {
     locked = false;
-    const q = questions[current];
+    const q = roundQuestions[current];
 
     el("progress").textContent =
-        `Question ${current + 1} of ${questions.length}`;
+        `Question ${current + 1} of ${roundQuestions.length}`;
 
     el("points").textContent = `Score: ${score}`;
 
     el("bar").style.width =
-        `${(current + 1) / questions.length * 100}%`;
+        `${(current + 1) / roundQuestions.length * 100}%`;
 
     el("question").textContent = q.question;
     el("choices").replaceChildren();
@@ -35,7 +36,7 @@ function selectAnswer(index) {
     if (locked) return;
     locked = true;
 
-    const q = questions[current];
+    const q = roundQuestions[current];
     answers.push(index);
 
     if (index === q.answer) score++;
@@ -57,7 +58,7 @@ function selectAnswer(index) {
     el("points").textContent = `Score: ${score}`;
 
     el("next").textContent =
-        current === questions.length - 1
+        current === roundQuestions.length - 1
         ? "See results"
         : "Next question";
 
@@ -69,10 +70,10 @@ function showResults() {
     el("game").hidden = true;
     el("results").hidden = false;
 
-    el("score").textContent = `${score}/${questions.length}`;
+    el("score").textContent = `${score}/${roundQuestions.length}`;
 
     el("accuracy").textContent =
-        `${Math.round(score / questions.length * 100)}% accuracy`;
+        `${Math.round(score / roundQuestions.length * 100)}% accuracy`;
 
     let best = score;
 
@@ -84,11 +85,11 @@ function showResults() {
         localStorage.setItem("beatcheck-best", best);
     } catch (error) {}
 
-    el("best").textContent = `Personal best: ${best}/${questions.length}`;
+    el("best").textContent = `Personal best: ${best}/${roundQuestions.length}`;
 
     el("review").replaceChildren();
 
-    questions.forEach((q, i) => {
+    roundQuestions.forEach((q, i) => {
         const card = document.createElement("article");
         card.className = "review";
 
@@ -113,7 +114,7 @@ el("next").onclick = () => {
     if (!locked || el("game").hidden) return;
     current++;
 
-    if (current === questions.length) {
+    if (current === roundQuestions.length) {
         showResults();
     } else {
         showQuestion();
@@ -121,15 +122,38 @@ el("next").onclick = () => {
     }
 };
 
-el("replay").onclick = () => {
+
+async function startRound() {
     current = 0;
     score = 0;
     answers = [];
-    locked = false;
+    locked = true;
+
     el("results").hidden = true;
     el("game").hidden = false;
-    showQuestion();
-    el("choices").firstElementChild.focus();
-};
+    el("question").textContent = "Loading new music questions...";
+    el("choices").replaceChildren();
+    el("next").hidden = true;
+    el("feedback").textContent = "";
 
-showQuestion();
+    const round = await loadMusicQuestions();
+    roundQuestions = round.questions;
+
+    showQuestion();
+
+    let source = document.getElementById("question-source");
+
+    if (!source) {
+        source = document.createElement("p");
+        source.id = "question-source";
+        source.style.fontSize = "12px";
+        source.style.opacity = "0.7";
+        el("game").appendChild(source);
+    }
+
+    source.textContent = "Question source: " + round.source;
+}
+
+el("replay").onclick = startRound;
+
+startRound();
