@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BeatCheck | Research</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <a class="logo" href="index.html">BeatCheck.</a>
+    <div>
+        <a href="design.html">Design</a>
+        <a href="research.html">Research</a>
+    </div>
+</nav>
+
+<main>
+    <p class="eyebrow">TECHNICAL RESEARCH</p>
+    <h1>Behind BeatCheck.</h1>
+
+    <section>
+        <h2>Application architecture</h2>
+        <div class="architecture">
+            <article>Browser<br>HTML and CSS</article>
+            <span>↔</span>
+            <article>Flask<br>Routes and validation</article>
+            <span>↔</span>
+            <article>SQLite<br>Users and results</article>
+        </div>
+        <p>The browser displays the interface. Flask handles
+        requests, authentication and scoring. SQLite stores
+        accounts and game results through SQLAlchemy.</p>
+    </section>
+
+    <section>
+        <h2>Scoring design comparison</h2>
+        <div class="grid two">
+            <article>
+                <h3>Direct scoring function</h3>
+                <p>A single function validates answers and compares
+                them against the correct choices.</p>
+                <p>Advantages: simple implementation, fewer
+                dependencies and straightforward testing.</p>
+            </article>
+            <article>
+                <h3>Strategy pattern</h3>
+                <p>Separate scoring classes could support standard
+                scoring, timed scoring or difficulty-based scoring.</p>
+                <p>Advantages: easier expansion when multiple
+                scoring methods are required.</p>
+            </article>
+        </div>
+        <p>The direct scoring function was selected because
+        BeatCheck currently uses one scoring rule. The Strategy
+        pattern remains an option for future expansion.</p>
+    </section>
+
+    <section>
+        <h2>Security and data protection</h2>
+        <p>Passwords are hashed, protected routes require login,
+        forms use CSRF protection, and results are restricted
+        to the account that created them.</p>
+        <p>Changing a password invalidates older login sessions.
+        Unique quiz tokens prevent duplicate saved results.</p>
+    </section>
+
+    <section>
+        <h2>Testing and limitations</h2>
+        <p>37 automated tests passed, including a complete
+        Chromium browser journey.</p>
+        <p>Docker configuration is included, but container
+        startup has not been tested because Docker is not
+        installed on the development computer.</p>
+        <p>The question set is fixed. Individual selected
+        answers are not retained in saved results.</p>
+    </section>
+
+    <section>
+        <h2>Technical references</h2>
+        <p><a href="https://flask.palletsprojects.com/">Flask documentation</a></p>
+        <p><a href="https://docs.sqlalchemy.org/">SQLAlchemy documentation</a></p>
+        <p><a href="https://flask-login.readthedocs.io/">Flask-Login documentation</a></p>
+        <p><a href="https://playwright.dev/python/">Playwright documentation</a></p>
+        <p><a href="https://docs.docker.com/">Docker documentation</a></p>
+        <p><a href="https://refactoring.guru/design-patterns/strategy">Strategy design pattern</a></p>
+    </section>
+</main>
+
+<footer>Riya Menon · IS218 · 2026</footer>
+</body>
+</html>

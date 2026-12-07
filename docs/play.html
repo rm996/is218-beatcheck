@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeatCheck</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="quiz.css">
+<script src="questions.js" defer></script>
+<script src="quiz.js" defer></script>
+</head>
+<body class="streaming">
+
+<nav>
+    <a class="logo" href="index.html">BeatCheck</a>
+    <div>
+        <a href="design.html">Compare designs</a>
+        <a href="arcade.html">Switch design</a>
+    </div>
+</nav>
+
+<main class="quiz-main">
+    <p class="eyebrow">MUSIC TRIVIA CHALLENGE</p>
+    <h1>BeatCheck</h1>
+    <p>Ten questions. Four choices. One high score.</p>
+
+    <section id="game">
+        <div class="quiz-status">
+            <span id="progress"></span>
+            <span id="points"></span>
+        </div>
+
+        <div class="meter">
+            <div id="bar"></div>
+        </div>
+
+        <article>
+            <h2 id="question"></h2>
+            <div id="choices"></div>
+            <p id="feedback" aria-live="polite"></p>
+            <button id="next" class="action" hidden>Next</button>
+        </article>
+    </section>
+
+    <section id="results" hidden>
+        <article class="result-card">
+            <p>FINAL SCORE</p>
+            <h2 id="score"></h2>
+            <p id="accuracy"></p>
+            <p id="best"></p>
+            <button id="replay" class="action">Play again</button>
+        </article>
+        <h2>Answer review</h2>
+        <div id="review"></div>
+    </section>
+
+    <p>Interactive design demo. No account required.
+    The full Flask application supports private accounts
+    and database-backed game history.</p>
+</main>
+
+<footer>Riya Menon · IS218 · 2026</footer>
+</body>
+</html>
