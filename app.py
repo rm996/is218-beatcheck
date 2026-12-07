@@ -7,8 +7,10 @@ from flask_login import (
 )
 from flask_wtf.csrf import CSRFProtect
 from sqlalchemy.exc import IntegrityError
-from models import db, User
+from models import db, User, GameResult
 from forms import RegisterForm, LoginForm
+from flask import request, session, abort
+from game import QUESTIONS, get_questions, calculate_score
 
 
 def create_app(config=None):
@@ -94,6 +96,90 @@ def create_app(config=None):
     @login_required
     def dashboard():
         return render_template("dashboard.html")
+
+
+    @app.route("/game")
+    @login_required
+    def game():
+        if session.get("quiz_user") != current_user.id or not session.get("quiz_token"):
+            session["quiz_token"] = secrets.token_hex(24)
+            session["quiz_user"] = current_user.id
+
+        return render_template(
+            "game.html",
+            questions=get_questions(),
+            quiz_token=session["quiz_token"]
+        )
+
+    @app.post("/game")
+    @login_required
+    def submit_game():
+        token = request.form.get("quiz_token")
+
+        existing = GameResult.query.filter_by(
+            quiz_token=token,
+            user_id=current_user.id
+        ).first()
+
+        if existing:
+            return redirect(url_for("results", result_id=existing.id))
+
+        if (
+            not token
+            or token != session.get("quiz_token")
+            or session.get("quiz_user") != current_user.id
+        ):
+            abort(400)
+
+        try:
+            answers = [
+                int(request.form.get(f"q{q['id']}", ""))
+                for q in QUESTIONS
+            ]
+            score = calculate_score(answers)
+        except (ValueError, TypeError):
+            flash("Please answer all 10 questions correctly formatted.")
+            return redirect(url_for("game"))
+
+        result = GameResult(
+            user_id=current_user.id,
+            score=score,
+            total=len(QUESTIONS),
+            quiz_token=token
+        )
+
+        db.session.add(result)
+
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            existing = GameResult.query.filter_by(
+                quiz_token=token,
+                user_id=current_user.id
+            ).first()
+            if existing:
+                return redirect(url_for("results", result_id=existing.id))
+            raise
+
+        session.pop("quiz_token", None)
+        session.pop("quiz_user", None)
+
+        return redirect(url_for("results", result_id=result.id))
+
+    @app.route("/results/<int:result_id>")
+    @login_required
+    def results(result_id):
+        result = GameResult.query.filter_by(
+            id=result_id,
+            user_id=current_user.id
+        ).first_or_404()
+
+        return render_template(
+            "results.html",
+            result=result,
+            questions=QUESTIONS
+        )
 
     with app.app_context():
         db.create_all()

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="result-card">
+    <p class="eyebrow">YOUR RESULTS</p>
+
+    <h1 class="score">
+        {{ result.score }}/{{ result.total }}
+    </h1>
+
+    <h2>{{ (result.score / result.total * 100)|round|int }}% accuracy</h2>
+
+    {% if result.score == 10 %}
+        <p>Perfect score. You really know your music.</p>
+    {% elif result.score >= 7 %}
+        <p>Nice work. Your music knowledge is solid.</p>
+    {% elif result.score >= 4 %}
+        <p>Not bad. Think you can beat your score?</p>
+    {% else %}
+        <p>Time to expand that playlist.</p>
+    {% endif %}
+
+    <a class="button" href="{{ url_for('game') }}">
+        Play again
+    </a>
+
+    <a class="button" href="{{ url_for('dashboard') }}">
+        Dashboard
+    </a>
+</section>
+
+<section class="answer-review">
+    <h2>Answer review</h2>
+
+    {% for question in questions %}
+    <div class="question-card">
+        <h3>{{ question.question }}</h3>
+        <p>Correct answer:
+            <strong>
+                {{ question.choices[question.answer] }}
+            </strong>
+        </p>
+    </div>
+    {% endfor %}
+</section>
+
+{% endblock %}
