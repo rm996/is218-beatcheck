@@ -10,9 +10,10 @@ function showQuestion() {
     const q = questions[current];
 
     el("progress").textContent =
-        `Question ${current + 1} / ${questions.length}`;
+        `Question ${current + 1} of ${questions.length}`;
 
     el("points").textContent = `Score: ${score}`;
+
     el("bar").style.width =
         `${(current + 1) / questions.length * 100}%`;
 
@@ -50,7 +51,7 @@ function selectAnswer(index) {
     });
 
     el("feedback").textContent = index === q.answer
-        ? "Correct!"
+        ? "Correct! Nice work."
         : `Correct answer: ${q.choices[q.answer]}`;
 
     el("points").textContent = `Score: ${score}`;
@@ -110,7 +111,6 @@ function showResults() {
 
 el("next").onclick = () => {
     if (!locked || el("game").hidden) return;
-
     current++;
 
     if (current === questions.length) {
@@ -126,145 +126,10 @@ el("replay").onclick = () => {
     score = 0;
     answers = [];
     locked = false;
-
     el("results").hidden = true;
     el("game").hidden = false;
-
     showQuestion();
     el("choices").firstElementChild.focus();
 };
 
 showQuestion();
-EOFv
-cat > docs/quiz.css <<'EOF'
-[hidden] {
-    display: none !important;
-}
-
-.streaming {
-    --accent: #1ed760;
-    --panel: #1c1c1c;
-    --choice: #282828;
-    --outline: #444;
-}
-
-.arcade {
-    --accent: #c084fc;
-    --panel: #24133e;
-    --choice: #351c55;
-    --outline: #7044a0;
-    background: radial-gradient(
-        ellipse at top, #321450, #10091e 70%
-    );
-    min-height: 100vh;
-}
-
-.quiz-main {
-    max-width: 800px;
-}
-
-.quiz-main article {
-    background: var(--panel);
-    border-color: var(--outline);
-}
-
-.quiz-main h1,
-.logo,
-.eyebrow,
-.quiz-status span,
-nav a {
-    color: var(--accent);
-}
-
-.quiz-status {
-    display: flex;
-    justify-content: space-between;
-}
-
-.meter {
-    height: 10px;
-    background: #333;
-    border-radius: 20px;
-    margin: 20px 0;
-    overflow: hidden;
-}
-
-#bar {
-    height: 100%;
-    background: var(--accent);
-    transition: width 0.3s;
-}
-
-.answer {
-    display: block;
-    width: 100%;
-    background: var(--choice);
-    color: white;
-    border: 1px solid var(--outline);
-    border-radius: 12px;
-    padding: 18px;
-    margin: 12px 0;
-    text-align: left;
-    font-size: 17px;
-    cursor: pointer;
-}
-
-.answer:hover:not(:disabled) {
-    border-color: var(--accent);
-}
-
-.answer.correct {
-    background: #174b2c;
-    border-color: #1ed760;
-}
-
-.answer.wrong {
-    background: #512323;
-    border-color: #ef4444;
-}
-
-.action {
-    background: var(--accent);
-    color: #121212;
-    border: none;
-    padding: 14px 26px;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.arcade .action {
-    border-radius: 8px;
-    box-shadow: 0 0 20px #9333ea66;
-    text-transform: uppercase;
-}
-
-.arcade article {
-    box-shadow: 0 0 25px #9333ea22;
-}
-
-.arcade h1 {
-    text-transform: uppercase;
-    text-shadow: 0 0 25px #9333ea88;
-}
-
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 4px;
-}
-
-.result-card {
-    text-align: center;
-}
-
-#score {
-    font-size: 80px;
-    color: var(--accent);
-    margin: 15px;
-}
-
-.review {
-    margin: 15px 0;
-}
