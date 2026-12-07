@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">YOUR MUSIC. YOUR KNOWLEDGE.</p>
+    <h1>How well do you know music?</h1>
+    <p>10 questions. Four choices. One high score to beat.</p>
+    {% if current_user.is_authenticated %}
+        <a class="button" href="/dashboard">My dashboard</a>
+    {% else %}
+        <a class="button" href="/register">Get started</a>
+        <a class="button secondary" href="/login">Sign in</a>
+    {% endif %}
+</section>
+{% endblock %}

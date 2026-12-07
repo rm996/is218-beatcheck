@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Welcome back</h1>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        {{ form.username.label }}
+        {{ form.username() }}
+        {{ form.password.label }}
+        {{ form.password() }}
+        {{ form.submit() }}
+    </form>
+    <p>New here? <a href="/register">Create an account</a></p>
+</section>
+{% endblock %}
