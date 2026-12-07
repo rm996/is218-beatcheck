@@ -170,3 +170,72 @@ button, input[type="submit"], .button {
 .answer-review strong {
     color: #1ed760;
 }
+
+.dashboard-header {
+    margin: 40px auto;
+    max-width: 1000px;
+}
+
+.dashboard-header h1 {
+    font-size: 44px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.stat-card {
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.stat-card p {
+    color: #b3b3b3;
+}
+
+.stat-card h2 {
+    color: #1ed760;
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.history {
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #1c1c1c;
+    padding: 20px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+.history-row p {
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+.history-row a {
+    color: #1ed760;
+}
+
+@media (max-width: 650px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .history-row {
+        flex-wrap: wrap;
+    }
+}
