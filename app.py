@@ -8,7 +8,7 @@ from flask_login import (
 from flask_wtf.csrf import CSRFProtect
 from sqlalchemy.exc import IntegrityError
 from models import db, User, GameResult
-from forms import RegisterForm, LoginForm
+from forms import RegisterForm, LoginForm, ProfileForm, PasswordForm
 from flask import request, session, abort
 from game import QUESTIONS, get_questions, calculate_score
 
@@ -201,6 +201,42 @@ def create_app(config=None):
             "results.html",
             result=result,
             questions=QUESTIONS
+        )
+
+
+    @app.route("/settings", methods=["GET", "POST"])
+    @login_required
+    def settings():
+        profile = ProfileForm(
+            prefix="profile",
+            display_name=current_user.display_name
+        )
+        password = PasswordForm(prefix="password")
+
+        if profile.submit.data and profile.validate_on_submit():
+            current_user.display_name = profile.display_name.data.strip()
+            db.session.commit()
+            flash("Profile updated successfully.")
+            return redirect(url_for("settings"))
+
+        if password.submit.data and password.validate_on_submit():
+            if not current_user.check_password(
+                password.current_password.data
+            ):
+                flash("Current password is incorrect.")
+            else:
+                user = current_user._get_current_object()
+                user.set_password(password.new_password.data)
+                db.session.commit()
+                logout_user()
+                login_user(user)
+                flash("Password changed successfully.")
+                return redirect(url_for("settings"))
+
+        return render_template(
+            "settings.html",
+            profile=profile,
+            password=password
         )
 
     with app.app_context():
