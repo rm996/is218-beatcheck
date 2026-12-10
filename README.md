@@ -111,3 +111,34 @@ Online questions are provided by Open Trivia Database under CC BY-SA 4.0.
 https://rm996.github.io/is218-beatcheck/
 
 The published browser games are separate from the Flask application, which provides authentication, SQLite persistence and private dashboards.
+
+## Live Project — BeatCheck Techno Music
+
+- [Live website](https://rm996.github.io/is218-beatcheck/)
+- [Design exploration](https://rm996.github.io/is218-beatcheck/design.html)
+- [Technical research](https://rm996.github.io/is218-beatcheck/research.html)
+- [Portfolio case study](https://rm996.github.io/is218-portfolio/projects/beatcheck.html)
+- [Developer portfolio](https://rm996.github.io/is218-portfolio/)
+
+### Latest Features
+
+- Interactive neon Techno interface
+- Animated homepage and generative visuals
+- Reverse audio challenges
+- Accelerated music playback
+- One-second listening challenges
+- Artist and album recognition
+- Classic and competitive Arcade modes
+- Player statistics, streaks and score history
+
+### Demo Access
+
+Username: demo
+Password: BeatCheck2026!
+
+The GitHub Pages demo uses browser-local score storage.
+The full Flask application supports database-backed accounts,
+authentication and persistent results.
+
+External music previews require internet access.
+Live reverse audio playback remains to be verified.
