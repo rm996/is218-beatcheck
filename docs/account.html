@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account | BeatCheck</title>
+<link rel="stylesheet" href="account-style.css">
+<link rel="stylesheet" href="frequency.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="techno.css">
+<script defer src="frequency.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="techno.js"></script>
+</head>
+<body>
+<nav>
+<a class="logo" href="index.html">BeatCheck.</a>
+<div>
+<a href="account.html">Log in</a>
+<a href="register.html">Sign up</a>
+</div>
+</nav>
+<main>
+
+<section class="panel">
+<span class="tech-kicker">● ACCESS / 001</span>
+<h1>Log in.</h1>
+<form id="login-form">
+<label for="username">Username</label>
+<input id="username" required autocomplete="username">
+<label for="password">Password</label>
+<input id="password" type="password" required autocomplete="current-password">
+<button type="submit">Enter studio ↗</button>
+<p id="message" role="status"></p>
+</form>
+<p>New here? <a href="register.html">Create an account ↗</a></p>
+<div class="demo-credentials">
+<p class="demo-label">DEMO ACCOUNT</p>
+<h2>Try the demo.</h2>
+<p>Explore the games with sample player statistics.</p>
+<div class="demo-detail">
+<span>Username</span><strong>demo</strong>
+</div>
+<div class="demo-detail">
+<span>Password</span><strong>BeatCheck2026!</strong>
+</div>
+<button type="button" id="fill-demo">Use demo credentials</button>
+</div>
+<p>Public preview: profiles and scores are stored in this browser.
+Use a unique demo-only password for local profiles.</p>
+</section>
+<script src="local-account.js"></script>
+<script>
+const user = document.getElementById('username');
+const pass = document.getElementById('password');
+document.getElementById('fill-demo').onclick = () => {
+    user.value = 'demo';
+    pass.value = 'BeatCheck2026!';
+};
+document.getElementById('login-form').onsubmit = async e => {
+    e.preventDefault();
+    const name = user.value.trim().toLowerCase();
+    const profiles = JSON.parse(localStorage.getItem('bc-profiles') || '{}');
+    if ((name === 'demo' && pass.value === 'BeatCheck2026!') ||
+        (name !== 'demo' && Object.hasOwn(profiles, name) && profiles[name].hash === await passwordHash(pass.value, profiles[name].salt))) {
+        sessionStorage.setItem('bc-active-profile', name);
+        location.href = 'dashboard.html';
+    } else {
+        document.getElementById('message').textContent =
+            'Profile not found or incorrect demo password.';
+    }
+};
+</script>
+</main></body></html>
