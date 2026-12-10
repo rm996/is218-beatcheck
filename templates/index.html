@@ -1,14 +1,1 @@
-{% extends "base.html" %}
-{% block content %}
-<section class="hero">
-    <p class="eyebrow">YOUR MUSIC. YOUR KNOWLEDGE.</p>
-    <h1>How well do you know music?</h1>
-    <p>10 questions. Four choices. One high score to beat.</p>
-    {% if current_user.is_authenticated %}
-        <a class="button" href="/dashboard">My dashboard</a>
-    {% else %}
-        <a class="button" href="/register">Get started</a>
-        <a class="button secondary" href="/login">Sign in</a>
-    {% endif %}
-</section>
-{% endblock %}
+{% extends "base.html" %}{% block content %}<section class="tech-landing"><canvas class="tech-art" aria-hidden="true"></canvas><div class="tech-copy"><span class="tech-kicker">● LIVE SIGNAL / 001</span><h1>Beat<span>Check.</span></h1><p>Know your music.</p><a class="button tech-enter" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('login') }}">{{ 'Enter studio' if current_user.is_authenticated else 'Log in' }} ↗</a>{% if not current_user.is_authenticated %}<a class="tech-secondary" href="/register">Create account</a>{% endif %}</div><button type="button" class="tech-remix">Remix visual ↻</button></section>{% endblock %}

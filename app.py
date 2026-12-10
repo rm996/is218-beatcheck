@@ -7,7 +7,9 @@ from flask_login import (
 )
 from flask_wtf.csrf import CSRFProtect
 from sqlalchemy.exc import IntegrityError
-from models import db, User, GameResult
+from models import db, User, GameResult, InteractiveResult
+from flask import jsonify
+from flask_wtf.csrf import generate_csrf
 from forms import RegisterForm, LoginForm, ProfileForm, PasswordForm
 from flask import request, session, abort
 from game import QUESTIONS, get_questions, calculate_score
@@ -37,6 +39,44 @@ def create_app(config=None):
     @app.route("/")
     def index():
         return render_template("index.html")
+
+
+    @app.route("/experience/<path:filename>")
+    @login_required
+    def interactive_website(filename):
+        from flask import send_from_directory
+        return send_from_directory(
+            os.path.join(app.root_path, "docs"),
+            filename
+        )
+
+    @app.get("/api/music-preview")
+    @login_required
+    def music_preview():
+        from urllib.parse import urlsplit
+        from urllib.request import Request, build_opener, HTTPRedirectHandler
+        from flask import Response
+        class NoRedirect(HTTPRedirectHandler):
+            def redirect_request(self, *args, **kwargs):
+                return None
+        url = request.args.get("url", "")
+        try:
+            parsed = urlsplit(url)
+            host = parsed.hostname or ""
+            if (parsed.scheme != "https" or not host.endswith(".itunes.apple.com")
+                    or not host.startswith("audio-") or parsed.username or parsed.password
+                    or parsed.port not in (None, 443)):
+                abort(400)
+            with build_opener(NoRedirect()).open(Request(url, headers={"User-Agent": "BeatCheck/1.0"}), timeout=8) as upstream:
+                kind = upstream.headers.get_content_type()
+                if not (kind.startswith("audio/") or kind in ("video/mp4", "application/octet-stream")):
+                    abort(502)
+                data = upstream.read(4_000_001)
+                if len(data) > 4_000_000:
+                    abort(502)
+        except (OSError, ValueError):
+            abort(502)
+        return Response(data, mimetype=kind, headers={"Cache-Control": "private, no-store"})
 
     @app.route("/register", methods=["GET", "POST"])
     def register():
@@ -84,7 +124,7 @@ def create_app(config=None):
 
             flash("Invalid username or password.")
 
-        return render_template("login.html", form=form)
+        return render_template("login.html", form=form, demo_enabled=os.environ.get("BEATCHECK_DEMO") == "1")
 
     @app.post("/logout")
     @login_required
@@ -111,14 +151,57 @@ def create_app(config=None):
             / total_games, 1
         ) if total_games else 0
 
+        interactive = InteractiveResult.query.filter_by(user_id=current_user.id).all()
         return render_template(
             "dashboard.html",
+            interactive=interactive,
+            arcade_points=sum(r.points for r in interactive),
             games=games,
             total_games=total_games,
             highest_score=highest_score,
             average_accuracy=average_accuracy
         )
 
+
+    @app.get("/api/player")
+    @login_required
+    def player_session():
+        return jsonify(csrf=generate_csrf())
+
+    @app.post("/api/round")
+    @login_required
+    def save_round():
+        d = request.get_json(silent=True)
+        if not isinstance(d, dict):
+            abort(400)
+        mode, rid = d.get("mode"), d.get("round_id")
+        score, total, points, streak = (d.get(k) for k in ("score", "total", "points", "streak"))
+        if (mode not in ("classic", "arcade") or not isinstance(rid, str)
+            or not 1 <= len(rid) <= 64 or any(type(v) is not int for v in (score,total,points,streak))
+            or not 0 <= streak <= score <= total <= 10 or total < 1
+            or not 0 <= points <= 750 * score or (mode == "classic" and points != 0)):
+            abort(400)
+        if not InteractiveResult.query.filter_by(user_id=current_user.id, round_id=rid).first():
+            db.session.add(InteractiveResult(user_id=current_user.id, round_id=rid, mode=mode,
+                score=score, total=total, points=points, streak=streak))
+            try:
+                db.session.commit()
+            except IntegrityError:
+                db.session.rollback()
+        return jsonify(saved=True)
+
+    @app.get("/player")
+    @login_required
+    def player():
+        rounds = InteractiveResult.query.filter_by(user_id=current_user.id).order_by(InteractiveResult.id.desc()).all()
+        old = GameResult.query.filter_by(user_id=current_user.id).order_by(GameResult.id.desc()).all()
+        arcade = [r for r in rounds if r.mode == "arcade"]
+        total = sum(r.total for r in rounds + old)
+        return render_template("player.html", rounds=rounds, old=old,
+            count=len(rounds)+len(old), points=sum(r.points for r in arcade),
+            best=max((r.points for r in arcade), default=0),
+            streak=max((r.streak for r in rounds), default=0),
+            accuracy=round(100*sum(r.score for r in rounds+old)/total) if total else 0)
 
     @app.route("/game")
     @login_required
@@ -241,6 +324,24 @@ def create_app(config=None):
 
     with app.app_context():
         db.create_all()
+
+        if os.environ.get("BEATCHECK_DEMO") == "1":
+            demo = User.query.filter_by(username="demo").first()
+
+            if demo is None:
+                demo = User(
+                    username="demo",
+                    display_name="Demo Player"
+                )
+                demo.set_password("BeatCheck2026!")
+                db.session.add(demo)
+                db.session.commit()
+            # Idempotent, explicitly labelled sample history for local demo only.
+            for i, (mode, score, points, streak) in enumerate([("classic", 7, 0, 4), ("arcade", 6, 1850, 3), ("classic", 9, 0, 6), ("arcade", 8, 3400, 5), ("arcade", 7, 2600, 4)]):
+                rid = f"demo-sample-{i}"
+                if not InteractiveResult.query.filter_by(user_id=demo.id, round_id=rid).first():
+                    db.session.add(InteractiveResult(user_id=demo.id, round_id=rid, mode=mode, score=score, total=10, points=points, streak=streak))
+            db.session.commit()
 
     return app
 

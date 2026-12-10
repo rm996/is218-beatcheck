@@ -39,3 +39,16 @@ class GameResult(db.Model):
     played_at = db.Column(
         db.DateTime, default=lambda: datetime.now(timezone.utc)
     )
+
+
+class InteractiveResult(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    round_id = db.Column(db.String(64), nullable=False)
+    mode = db.Column(db.String(12), nullable=False)
+    score = db.Column(db.Integer, nullable=False)
+    total = db.Column(db.Integer, nullable=False)
+    points = db.Column(db.Integer, nullable=False)
+    streak = db.Column(db.Integer, nullable=False)
+    played_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+    __table_args__ = (db.UniqueConstraint("user_id", "round_id"),)
