@@ -1,3 +1,4 @@
+let frequencyRound;
 let roundQuestions = [];
 let current = 0;
 let score = 0;
@@ -19,6 +20,8 @@ function showQuestion() {
         `${(current + 1) / roundQuestions.length * 100}%`;
 
     el("question").textContent = q.question;
+    renderMusicChallenge(q);
+    showUpgrade(q);
     el("choices").replaceChildren();
     el("feedback").textContent = "";
     el("next").hidden = true;
@@ -37,6 +40,8 @@ function selectAnswer(index) {
     locked = true;
 
     const q = roundQuestions[current];
+    revealMusicChallenge(q, index === q.answer);
+    updateUpgrade(index === q.answer);
     answers.push(index);
 
     if (index === q.answer) score++;
@@ -67,6 +72,8 @@ function selectAnswer(index) {
 }
 
 function showResults() {
+    saveFrequencyRound(frequencyRound, "classic", score, roundQuestions.length, 0, bestStreak);
+    addUpgradeResults(score, roundQuestions.length);
     el("game").hidden = true;
     el("results").hidden = false;
 
@@ -124,6 +131,8 @@ el("next").onclick = () => {
 
 
 async function startRound() {
+    resetUpgrade();
+    frequencyRound = crypto.randomUUID();
     current = 0;
     score = 0;
     answers = [];
@@ -136,7 +145,7 @@ async function startRound() {
     el("next").hidden = true;
     el("feedback").textContent = "";
 
-    const round = await loadMusicQuestions();
+    const round = await loadEnhancedQuestions();
     roundQuestions = round.questions;
 
     showQuestion();

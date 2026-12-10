@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="panel">
-    <h1>Welcome back</h1>
+    <h1>Log in</h1>
     <form method="post">
         {{ form.hidden_tag() }}
         {{ form.username.label }}
@@ -10,6 +10,37 @@
         {{ form.password() }}
         {{ form.submit() }}
     </form>
+
+    {% if demo_enabled %}
+    <div class="demo-credentials">
+        <p class="demo-label">DEMO ACCOUNT</p>
+        <h2>Try the demo</h2>
+        <p>Includes sample game history.</p>
+
+        <div class="demo-detail">
+            <span>Username</span>
+            <strong>demo</strong>
+        </div>
+
+        <div class="demo-detail">
+            <span>Password</span>
+            <strong>BeatCheck2026!</strong>
+        </div>
+
+        <button type="button" id="fill-demo">
+            Use demo credentials
+        </button>
+    </div>
+
+    <script>
+    document.getElementById("fill-demo").onclick = () => {
+        document.querySelector('[name="username"]').value = "demo";
+        document.querySelector('[name="password"]').value =
+            "BeatCheck2026!";
+    };
+    </script>
+    {% endif %}
+
     <p>New here? <a href="/register">Create an account</a></p>
 </section>
 {% endblock %}

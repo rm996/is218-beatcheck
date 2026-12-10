@@ -6,19 +6,24 @@
 <title>BeatCheck Arcade</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="arcade.css">
+<script src="frequency.js" defer></script>
 <script src="questions.js" defer></script>
 <script src="question-loader.js" defer></script>
+<script src="music-engine.js" defer></script>
+<script src="music-player.js" defer></script>
+<script src="competitive-upgrade.js" defer></script>
 <script src="arcade.js" defer></script>
+<link rel="stylesheet" href="music-player.css">
+<link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="frequency.css">
+
+<link rel="stylesheet" href="motion.css">
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="techno.css"><script defer src="techno.js"></script>
 </head>
 <body class="arcade-mode">
-<nav>
-<a href="index.html">BEATCHECK / ARCADE</a>
-<div>
-<a href="play.html">Classic Mode</a>
-<a href="design.html">Designs</a>
-</div>
-</nav>
-<main class="arena">
+<nav><a class="logo" href="/dashboard">BeatCheck.</a><div><a href="/dashboard">Games</a><a href="/player">My Stats</a><a href="play.html">Switch game ↗</a></div></nav>
+<main class="arena"><div class="tech-game-art"><canvas class="tech-art" data-pattern="1" aria-hidden="true"></canvas></div>
 <section id="intro" class="intro">
 <p class="tag">PLAYER 01 — READY?</p>
 <h1>BEATCHECK<br>ARCADE</h1>

@@ -1,23 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 
-<section class="dashboard-header">
-    <p class="eyebrow">YOUR MUSIC JOURNEY</p>
-    <h1>Hey, {{ current_user.display_name }}.</h1>
-    <p>Track your scores and test your music knowledge.</p>
-
-    <a class="button" href="{{ url_for('game') }}">
-        Play BeatCheck
-    </a>
-</section>
-
-<p class="dashboard-header">
-    <a class="button" href="{{ url_for('settings') }}">
-        Account settings
-    </a>
-</p>
-
-<section class="stats-grid">
+<section class="tech-dash"><span class="tech-kicker">● ONLINE</span><h1>Hey, {{ current_user.display_name }}.</h1><p>Choose your game.</p></section><section class="experience-grid"><a class="experience-card classic-card" href="/experience/play.html"><canvas class="tech-art" data-pattern="0" aria-hidden="true"></canvas><span>01 / LISTEN</span><h2>BeatCheck</h2><p>Listen. Guess. Repeat.</p><strong>Play ↗</strong></a><a class="experience-card arcade-card" href="/experience/arcade.html"><canvas class="tech-art" data-pattern="1" aria-hidden="true"></canvas><span>02 / COMPETE</span><h2>Beat Arcade</h2><p>Speed. Streaks. Survival.</p><strong>Play ↗</strong></a></section><section class="tech-summary"><div><small>Rounds played</small><h2>{{ total_games + interactive|length }}</h2></div><div><small>Arcade points</small><h2>{{ arcade_points }}</h2></div><a class="button" href="/player">My Stats ↗</a></section><details class="tech-extra"><summary>More options</summary><a href="/game">Play BeatCheck (verified trivia)</a> · <a href="/settings">Account settings</a> · <a href="/experience/design.html">Design</a> · <a href="/experience/research.html">Research</a><section class="stats-grid">
     <div class="stat-card">
         <p>Games played</p>
         <h2>{{ total_games }}</h2>
@@ -60,4 +44,4 @@
     {% endif %}
 </section>
 
-{% endblock %}
+</details>{% endblock %}

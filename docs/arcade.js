@@ -1,3 +1,4 @@
+let frequencyRound;
 const el = id => document.getElementById(id);
 
 let roundQuestions = [];
@@ -28,6 +29,8 @@ async function startGame() {
     if (loading) return;
 
     loading = true;
+    resetUpgrade();
+    frequencyRound = crypto.randomUUID();
     clearInterval(timer);
 
     el("intro").hidden = false;
@@ -36,7 +39,7 @@ async function startGame() {
     el("start").disabled = true;
     el("loading").textContent = "Loading fresh music questions...";
 
-    const round = await loadMusicQuestions();
+    const round = await loadEnhancedQuestions();
     roundQuestions = round.questions;
 
     current = 0;
@@ -71,6 +74,8 @@ function showQuestion() {
         "ROUND " + (current + 1) + " / " + roundQuestions.length;
 
     el("question").textContent = q.question;
+    renderMusicChallenge(q);
+    showUpgrade(q);
     el("choices").replaceChildren();
     el("feedback").textContent = "";
     el("next").hidden = true;
@@ -88,11 +93,12 @@ function showQuestion() {
 
     updateHUD();
     deadline = Date.now() + 15000;
+    if (q.audio) deadline += 10000;
 
     timer = setInterval(() => {
-        timeLeft = Math.max(
+        timeLeft = Math.min(15, Math.max(
             0, Math.ceil((deadline - Date.now()) / 1000)
-        );
+        ));
 
         updateHUD();
 
@@ -108,14 +114,16 @@ function answer(index) {
     locked = true;
     clearInterval(timer);
 
-    timeLeft = Math.max(
+    timeLeft = Math.min(15, Math.max(
         0, Math.ceil((deadline - Date.now()) / 1000)
-    );
+    ));
 
     if (timeLeft === 0) index = -1;
 
     const q = roundQuestions[current];
 
+    revealMusicChallenge(q, index === q.answer);
+    updateUpgrade(index === q.answer);
     if (index === q.answer) {
         streak++;
         correctCount++;
@@ -154,10 +162,13 @@ function answer(index) {
         ? "VIEW RESULTS" : "NEXT ROUND";
 
     el("next").hidden = false;
+    secondChance();
     el("next").focus();
 }
 
 function finishGame() {
+    saveFrequencyRound(frequencyRound, "arcade", correctCount, current, points, longest);
+    addUpgradeResults(points, roundQuestions.length);
     clearInterval(timer);
 
     el("game").hidden = true;
