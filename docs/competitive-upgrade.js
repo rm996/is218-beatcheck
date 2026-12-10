@@ -133,7 +133,7 @@ function addUpgradeResults(finalScore, total) {
         <p>Longest streak: ${bestStreak}</p>
         <button id="copy-challenge">Challenge a friend</button>
         <p id="share-status" aria-live="polite"></p>
-        <a href="/dashboard">Return to dashboard</a>
+        <a href="${location.pathname.startsWith('/experience/')?'/dashboard':'dashboard.html'}">Return to dashboard</a>
     `;
 
     document.getElementById("replay").after(panel);

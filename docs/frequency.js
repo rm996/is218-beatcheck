@@ -1,5 +1,6 @@
 async function saveFrequencyRound(round_id, mode, score, total, points, streak) {
  const result=document.getElementById('results');
+ if(!location.pathname.startsWith('/experience/')){const p=document.createElement('p');try{saveDemoRound({round_id,mode,score,total,points,streak});p.textContent='Saved in this browser. ';const a=document.createElement('a');a.href='player.html';a.textContent='My Stats ↗';p.append(a);}catch{p.textContent='Browser storage unavailable; score not saved.';}result.append(p);return;}
  const status=document.createElement('p'); status.setAttribute('role','status'); result.append(status);
  const save=async()=>{status.textContent='Saving your round…';try{const session=await fetch('/api/player');if(!session.ok||session.redirected)throw Error();const {csrf}=await session.json();const response=await fetch('/api/round',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':csrf},body:JSON.stringify({round_id,mode,score,total,points,streak})});if(!response.ok)throw Error();status.textContent='Saved to your player record. ';const a=document.createElement('a');a.href='/player';a.textContent='View My Stats ↗';status.append(a);}catch{status.textContent='Score not saved. ';const b=document.createElement('button');b.textContent='Retry save';b.onclick=save;status.append(b);}};await save();
 }
