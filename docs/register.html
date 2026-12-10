@@ -31,15 +31,20 @@
 <input id="display" required maxlength="40">
 <label for="username">Username</label>
 <input id="username" required pattern="[A-Za-z0-9_]{3,24}">
+<label for="password">Password</label>
+<input id="password" type="password" required minlength="8" autocomplete="new-password">
+<label for="confirm">Confirm password</label>
+<input id="confirm" type="password" required autocomplete="new-password">
 <button type="submit">Join BeatCheck ↗</button>
 <p id="message" role="status"></p>
 </form>
 <p>Already have a profile? <a href="login.html">Log in ↗</a></p>
 <p>This creates a local browser profile, not a secure online account.
-No personal password is collected.</p>
+Use a unique demo-only password. This is not a secure online account.</p>
 </section>
+<script src="local-account.js"></script>
 <script>
-document.getElementById('register-form').onsubmit = e => {
+document.getElementById('register-form').onsubmit = async e => {
     e.preventDefault();
     const name = document.getElementById('username').value.trim().toLowerCase();
     const profiles = JSON.parse(localStorage.getItem('bc-profiles') || '{}');
@@ -48,7 +53,17 @@ document.getElementById('register-form').onsubmit = e => {
             'Username already taken.';
         return;
     }
-    profiles[name] = document.getElementById('display').value.trim();
+    const password = document.getElementById('password').value;
+    if (password !== document.getElementById('confirm').value) {
+        document.getElementById('message').textContent = 'Passwords do not match.';
+        return;
+    }
+    const salt = crypto.randomUUID();
+    profiles[name] = {
+        display: document.getElementById('display').value.trim(),
+        salt,
+        hash: await passwordHash(password, salt)
+    };
     localStorage.setItem('bc-profiles', JSON.stringify(profiles));
     sessionStorage.setItem('bc-active-profile', name);
     location.href = 'dashboard.html';

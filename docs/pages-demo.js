@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const profiles = JSON.parse(localStorage.getItem('bc-profiles') || '{}');
     const heading = document.querySelector('.tech-dash h1');
     if (heading && activeProfile !== 'demo') {
-        heading.textContent = 'Hey, ' + (profiles[activeProfile] || activeProfile) + '.';
+        heading.textContent = 'Hey, ' + (profiles[activeProfile]?.display || activeProfile) + '.';
     }
     if (heading) {
         const logout = document.createElement('a');

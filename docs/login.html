@@ -28,8 +28,8 @@
 <form id="login-form">
 <label for="username">Username</label>
 <input id="username" required autocomplete="username">
-<label for="password">Demo password</label>
-<input id="password" type="password">
+<label for="password">Password</label>
+<input id="password" type="password" required autocomplete="current-password">
 <button type="submit">Enter studio ↗</button>
 <p id="message" role="status"></p>
 </form>
@@ -47,8 +47,9 @@
 <button type="button" id="fill-demo">Use demo credentials</button>
 </div>
 <p>Public preview: profiles and scores are stored in this browser.
-Only the demo account uses a password.</p>
+Use a unique demo-only password for local profiles.</p>
 </section>
+<script src="local-account.js"></script>
 <script>
 const user = document.getElementById('username');
 const pass = document.getElementById('password');
@@ -56,12 +57,12 @@ document.getElementById('fill-demo').onclick = () => {
     user.value = 'demo';
     pass.value = 'BeatCheck2026!';
 };
-document.getElementById('login-form').onsubmit = e => {
+document.getElementById('login-form').onsubmit = async e => {
     e.preventDefault();
     const name = user.value.trim().toLowerCase();
     const profiles = JSON.parse(localStorage.getItem('bc-profiles') || '{}');
     if ((name === 'demo' && pass.value === 'BeatCheck2026!') ||
-        (name !== 'demo' && Object.hasOwn(profiles, name))) {
+        (name !== 'demo' && Object.hasOwn(profiles, name) && profiles[name].hash === await passwordHash(pass.value, profiles[name].salt))) {
         sessionStorage.setItem('bc-active-profile', name);
         location.href = 'dashboard.html';
     } else {
