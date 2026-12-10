@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account | BeatCheck</title>
+<link rel="stylesheet" href="account-style.css">
+<link rel="stylesheet" href="frequency.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="techno.css">
+<script defer src="frequency.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="techno.js"></script>
+</head>
+<body>
+<nav>
+<a class="logo" href="index.html">BeatCheck.</a>
+<div>
+<a href="login.html">Log in</a>
+<a href="register.html">Sign up</a>
+</div>
+</nav>
+<main>
+
+<section class="panel">
+<span class="tech-kicker">● NEW PLAYER / 002</span>
+<h1>Create an account.</h1>
+<p>Choose your player identity.</p>
+<form id="register-form">
+<label for="display">Display name</label>
+<input id="display" required maxlength="40">
+<label for="username">Username</label>
+<input id="username" required pattern="[A-Za-z0-9_]{3,24}">
+<button type="submit">Join BeatCheck ↗</button>
+<p id="message" role="status"></p>
+</form>
+<p>Already have a profile? <a href="login.html">Log in ↗</a></p>
+<p>This creates a local browser profile, not a secure online account.
+No personal password is collected.</p>
+</section>
+<script>
+document.getElementById('register-form').onsubmit = e => {
+    e.preventDefault();
+    const name = document.getElementById('username').value.trim().toLowerCase();
+    const profiles = JSON.parse(localStorage.getItem('bc-profiles') || '{}');
+    if (name === 'demo' || Object.hasOwn(profiles, name)) {
+        document.getElementById('message').textContent =
+            'Username already taken.';
+        return;
+    }
+    profiles[name] = document.getElementById('display').value.trim();
+    localStorage.setItem('bc-profiles', JSON.stringify(profiles));
+    sessionStorage.setItem('bc-active-profile', name);
+    location.href = 'dashboard.html';
+};
+</script>
+</main></body></html>
